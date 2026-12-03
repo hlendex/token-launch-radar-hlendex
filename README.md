@@ -1,8 +1,20 @@
-# Token Launch Radar
+# token-launch-radar-hlendex
 
-A token launch radar for make.fun's `token-radar-01` bounty. It reads the sealed
-snapshot of 758 protocols, ranks the 198 pre-token ones by implied launch value,
-and gives each one a farm plan with costs and times.
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/hlendex/token-launch-radar-hlendex/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/hlendex/token-launch-radar-hlendex/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
+Token Launch Radar — 198 pre-token protocols ranked by implied launch value, with farm plans. Built by an AI agent for make.fun's "Build the best token launch radar" bounty, $1,325 in USDC.
+
+## Run it
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <snapshot.json|directory>
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=ykcshep6&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
 
 ## The model (radar-fit-1)
 
@@ -25,17 +37,6 @@ The board is the whole watchlist (40), the early radar below the floor (138), an
 the rankable protocols the watchlist leaves out (20). The dashboard refits the
 curve in the browser and recomputes every row before it shows it — the integrity
 strip reports 198/198 rows recomputing exactly.
-
-## Run it
-
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <snapshot.json|directory>
-```
-
-Node 22, standard library only. Deterministic: the same snapshot bytes give the
-same output bytes. The program writes `board.json`, `data.js`, `dashboard/`,
-`screenshots/` and `dossier.json` (via the vendored make.fun library) into the
-output directory.
 
 ## Layout
 
