@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — 198 pre-token protocols, ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">198 pre-token protocols, ranked by what a token would be worth <em>if it launches</em> — times the peers' own record of launching one.</p>
+    </div>
+    <div class="top-meta">
+      <div>Snapshot <b id="m-asof">—</b></div>
+      <div>Source <b id="m-source">—</b></div>
+      <div>Model <b>radar-fit-1</b></div>
+      <div>Static page · no network · no hand-picked names</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="strip" id="evidence" aria-label="Evidence"></section>
+
+  <section class="panel formula">
+    <h2>How a rank is made</h2>
+    <p class="formula-line" id="formula">implied value = launch value × token odds</p>
+    <p class="formula-note">Launch value is a log-log curve fitted on the <span id="f-comps">—</span> tokenized comparables in this snapshot (TVL, chain count, and the week's growth direction; the growth magnitude, age and category were tested and left out — see the ladder below). Token odds are the peers' own record: years listed × category, shrunk toward the global rate. Every number below is recomputed in this page from the snapshot figures — the strip underneath says so.</p>
+  </section>
+
+  <section class="panel">
+    <div class="controls">
+      <label>Search <input id="q" type="search" placeholder="protocol name or slug" autocomplete="off"></label>
+      <label>Category <select id="f-cat"><option value="">All categories</option></select></label>
+      <label>Chain <select id="f-chain"><option value="">All chains</option></select></label>
+      <label>Ticket <select id="f-ticket"><option value="1000">$1,000</option><option value="5000" selected>$5,000</option><option value="10000">$10,000</option></select></label>
+      <label>Drop share <select id="f-drop"><option value="0.03">3%</option><option value="0.05">5%</option><option value="0.07" selected>7%</option><option value="0.1">10%</option></select></label>
+      <label>Horizon <select id="f-horizon"><option value="8">8 weeks</option><option value="12" selected>12 weeks</option><option value="26">26 weeks</option></select></label>
+      <label>Sort <select id="f-sort"><option value="implied">Implied value</option><option value="odds">Token odds</option><option value="tvl">TVL</option><option value="net">Net per hour</option></select></label>
+    </div>
+    <div class="tabs" role="tablist" id="lane-tabs">
+      <button data-lane="" class="on">All <span id="c-all"></span></button>
+      <button data-lane="watchlist">Watchlist <span id="c-watch"></span></button>
+      <button data-lane="early">Early radar <span id="c-early"></span></button>
+      <button data-lane="off-list">Off-list <span id="c-off"></span></button>
+      <button data-verdict="FARM">Worth farming <span id="c-farm"></span></button>
+      <button data-verdict="MARGINAL">Marginal <span id="c-marg"></span></button>
+      <button data-verdict="SKIP">Skip <span id="c-skip"></span></button>
+      <button data-tab="live">Live token <span id="c-live"></span></button>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="table-wrap">
+      <table id="board">
+        <thead><tr>
+          <th>#</th><th>Protocol</th><th>TVL</th><th>7d</th><th>Age</th><th>Token odds</th>
+          <th>If it launches</th><th>Implied value</th><th>Verdict</th><th>Net / hour</th><th>Farm plan</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <table id="live" hidden>
+        <thead><tr><th>#</th><th>Protocol</th><th>Market cap</th><th>TVL</th><th>Cap / TVL</th><th>7d</th><th>Listed</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Where the 758 protocols go</h2>
+    <div class="acct-bar" id="acct-bar"></div>
+    <div class="acct-legend" id="acct-legend"></div>
+  </section>
+
+  <section class="panel integrity">
+    <h2>Integrity</h2>
+    <ul id="integrity"></ul>
+  </section>
+
+  <section class="panel method">
+    <h2>Method, with the tests that chose it</h2>
+    <h3>Value ladder — median miss, two held-out tests</h3>
+    <table class="mini" id="ladder"><thead><tr><th>Terms</th><th>Leave-one-out</th><th>Walk-forward</th><th>Kept</th></tr></thead><tbody></tbody></table>
+    <p class="note">Walk-forward fits on tokens listed before 15 Jul 2024 and prices the <span id="wf-n">—</span> listed after. A term is kept only when it lowers the miss in <b>both</b> tests. The week's growth enters as its direction, not its size: the magnitude lowers the walk-forward miss but raises the leave-one-out miss, while the direction lowers both — a fast week's growth is mostly transitory, and the direction's coefficient is small and negative, because a protocol whose TVL spiked this week is priced on its durable level, not the spike. Age raises both misses; the category premium shaves the leave-one-out miss a hair but leaves walk-forward unchanged. The model is the size curve plus chain count plus growth direction — and note the chains coefficient is negative: at fixed TVL, a protocol spread over more chains is priced lower, thinner liquidity per chain.</p>
+    <h3>Token odds — the peers' record</h3>
+    <table class="mini" id="odds-buckets"><thead><tr><th>Years listed</th><th>Protocols</th><th>Tokenized</th><th>Rate</th></tr></thead><tbody></tbody></table>
+    <p class="note">Leave-one-out Brier <b id="odds-brier">—</b> against a base rate of <b id="odds-base">—</b>; <b id="odds-right">—</b> of later peers called right against <b id="odds-base-right">—</b> for the base rate. The odds are a record of what happened, never a forecast that a token will launch.</p>
+    <h3>The range is honest</h3>
+    <p class="note" id="range-note">—</p>
+    <h3>What this radar does not do</h3>
+    <ul class="limits">
+      <li>It does not predict a launch date, a listing, or an airdrop. A protocol with high odds can stay tokenless for years.</li>
+      <li>It does not price the token's first-day pop or its unlock schedule; the launch value is a market-cap multiple, not a trade.</li>
+      <li>It does not rank the 560 protocols it sets aside — tokenized ones, exchanges, bridges, staking products and versioned pools answer a different question.</li>
+      <li>A farm verdict is arithmetic on the ticket, the drop share and the hours: it is not advice, and it never accounts for smart-contract risk.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Built from the sealed snapshot of <span id="f-asof">—</span>. The board, the dashboard and this page are scored from the same figures; the page refits the curve and recomputes every row before it shows it.</p>
+  </footer>
+</main>
+
+<dialog id="detail">
+  <div class="dlg-head"><h2 id="d-name">—</h2><button id="d-close" aria-label="Close">×</button></div>
+  <p class="dlg-sub" id="d-sub">—</p>
+  <div class="dlg-grid">
+    <div>
+      <h3>Model breakdown</h3>
+      <table class="mini" id="d-model"><tbody></tbody></table>
+    </div>
+    <div>
+      <h3>Farm verdict</h3>
+      <table class="mini" id="d-verdict"><tbody></tbody></table>
+    </div>
+  </div>
+  <h3>Farm plan — six steps</h3>
+  <ol class="steps" id="d-steps"></ol>
+  <p class="note">Steps are derived from this protocol's own record — its category, its chains, its TVL and its age. The same derivation lives in this page's source and in the program that wrote the board.</p>
+</dialog>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
